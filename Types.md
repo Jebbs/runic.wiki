@@ -1,5 +1,3 @@
-# Types
-
 Runic is a statically typed language. It also ensures that each type has a default value when an object is initialized (except in the case of references, which must be initialized to an existing object).
 
 ## Primitive Types
