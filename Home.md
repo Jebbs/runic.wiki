@@ -6,3 +6,4 @@ Here are topics about the language design:
   - [Pointers and References](https://github.com/Jebbs/runic/wiki/Pointers-and-References)
   - Arrays
   - Implicit Casting
+* Safe and Trusted
