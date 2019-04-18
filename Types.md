@@ -1,3 +1,5 @@
+# Types
+
 Runic is a statically typed language. It also ensures that each type has a default value when an object is initialized (except in the case of references, which must be initialized to an existing object).
 
 ## Primitive Types
@@ -64,16 +66,18 @@ supplied by the user. Their default values are specific to the type base.
 ## Derived Types
 
 Derived types are those which are derived from existing types. That is, they
-cannot exist without the underlying type existing first.
+cannot exist without the underlying type existing first and are an extention
+built on that type.
 
 #### Pointers
 
-| Syntax | Example |
-|---|---|
-| `<type>* <name>` | `int* intPtr` |
+| Syntax | Example | Default Value |
+|---|---|---|
+| `<type>* <name>` | `int* intPtr` | `null` |
 
 Pointers are objects that store the memory address of the type it points to. A
-pointer can be dereferenced to access the object pointed to directly.
+pointer can be dereferenced to access the object pointed to directly, or it can
+be indexed much like an array.
 
 Pointer are only allowed in code marked as `trusted` as potentially unsafe
 operations can be performed on pointers (e.g., pointer arithmatic, null pointer
@@ -85,7 +89,34 @@ dereferencing, etc.).
 |---|---|
 | `<type>& <name>` | `int& intRef` |
 
-Reference types are similar to pointers in that they store the memory address of
-an object, but they are guaranteed to refer to a valid object. References are
-rebindable. 
+Reference types are special varients of pointers in that they are guaranteed to
+refer to a valid object. References are rebindable.
 
+Unlike all other types, References do not have a default value they are
+initialized to. Instead, they must be initialized by the programmer explicitly
+to refer to an existing object using the reference operator `&`:
+
+```
+int x;
+int& xRef = &x;
+```
+
+#### Arrays
+
+| Syntax | Example | Description |
+|---|---|---|
+| `<type>[integer] <name>` | `int[10] intArr` | Static Array, a fixed sized array |
+| `<type>[] <name>` | `int[] intArr` | Dynamic Array, an array allocated at runtime |
+
+Arrays are contiguous collections of elements. Each element in the array can be
+identified by an index. When an array is allocated, either on the stack or on
+the heap, each element is assigned its default value. 
+
+#### Associative Arrays
+
+| Syntax | Example |
+|---|---|
+| `<value type>[<key type>] <name>` | `int[string] aa` |
+
+Associative arrays are collections of key/value pairs where a key can be used to
+identify a unique value.
