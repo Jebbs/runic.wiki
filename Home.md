@@ -7,3 +7,5 @@ Here are topics about the language design:
   - [Arrays](https://github.com/Jebbs/runic/wiki/Arrays)
   - Implicit Casting and Integer Promotions
 * Safe and Trusted
+* Classes
+* Operators
