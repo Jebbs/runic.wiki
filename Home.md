@@ -9,3 +9,4 @@ Here are topics about the language design:
 * Safe and Trusted
 * Classes
 * Operators
+* Templates
