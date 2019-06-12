@@ -8,9 +8,9 @@ Pointers are objects that store the memory address of the type it points to. A
 pointer can be dereferenced to access the object pointed to directly, or it can
 be indexed much like an array.
 
-Pointer are only allowed in code marked as `trusted` as potentially unsafe
-operations can be performed on pointers (e.g., pointer arithmatic, null pointer
-dereferencing, etc.).
+Some pointer operations are potentially unsafe operations (e.g., pointer
+arithmetic, null pointer dereferencing, etc.). Some pointer operations will
+likely be reserved for code marked as `trusted`.
 
 #### References
 
@@ -27,5 +27,6 @@ to refer to an existing object using the reference operator `&`:
 
 ```
 int x;
-int& xRef = &x;
+int& xRef = &x; // OK
+int& yref;      // Error
 ```
