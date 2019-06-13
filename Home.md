@@ -6,6 +6,7 @@ Here are topics about the language design:
   - [Pointers and References](https://github.com/Jebbs/runic/wiki/Pointers-and-References)
   - [Arrays](https://github.com/Jebbs/runic/wiki/Arrays)
   - Implicit Casting and Integer Promotions
+  - Type Qualifiers
 * Safe and Trusted
 * Classes
 * Operators
